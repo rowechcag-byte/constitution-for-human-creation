@@ -10,7 +10,7 @@ Constitution for Human Creation is a volunteer-led Colorado civic project inviti
 - [Full Constitution](constitution.md)
 - [Research brief: grounding frameworks](research-brief-frameworks.md)
 - [Pilot sheets](pilot-sheets.md)
-- [Meetings](meetings.md), with an open meeting every Monday
+- [Meetings](meetings.md), with a contributor meeting every Tuesday at 6 PM MT
 
 ## Founder
 

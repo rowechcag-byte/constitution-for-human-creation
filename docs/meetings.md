@@ -2,8 +2,7 @@
 
 Upcoming meetings, times, and join links are on the calendar below (times shown in Mountain Time).
 
-- **Mondays: open meeting.** Everyone interested in Constitution for Human Creation is welcome.
-- **Tuesdays: contributor meeting.** For contributors only, with updates on the constitution when there are any. To become a contributor, see [Get involved](contribute.md).
+- **Tuesdays: contributor weekly meeting.** 6:00 PM Mountain Time. For contributors only, with updates on the constitution when there are any. To become a contributor, see [Get involved](contribute.md).
 
 <div class="cal"><iframe src="https://calendar.google.com/calendar/embed?src=rowe.chcag%40gmail.com&amp;ctz=America%2FDenver&amp;mode=AGENDA&amp;showPrint=0&amp;showTitle=0" style="border:0;width:100%;height:600px" frameborder="0" scrolling="no" title="Constitution for Human Creation meetings calendar"></iframe></div>
 
