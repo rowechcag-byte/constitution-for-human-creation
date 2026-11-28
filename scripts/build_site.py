@@ -20,6 +20,7 @@ PAGES = [  # (source, output, nav label, lang)
     ("docs/contribute.md", "contribute.html", "Get involved", "en"),
     ("docs/press.md", "press.html", "Press", "en"),
     ("docs/open-letter.md", "open-letter.html", "Open letter", "en"),
+    ("docs/blog.md", "blog.html", "Blog", "en"),
 ]
 LINKS = {pathlib.PurePosixPath(src).name: out for src, out, _, _ in PAGES}
 LINKS["LICENSE"] = "https://creativecommons.org/licenses/by/4.0/"
@@ -86,7 +87,7 @@ MENU = [  # top-level tab: (label, href) or (label, [(label, href), ...])
     ("Get involved", [("Ways to help", "contribute.html"), ("Speak for the project", "contribute.html#speak-for-the-project"),
                       ("Print a flyer", "contribute.html#print-a-flyer")]),
     ("Meetings", "meetings.html"),
-    ("News", [("Open letter", "open-letter.html"), ("Press", "press.html")]),
+    ("News", [("Blog", "blog.html"), ("Open letter", "open-letter.html"), ("Press", "press.html")]),
     ("En español", "principios.html"),
 ]
 
