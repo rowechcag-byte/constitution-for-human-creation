@@ -51,6 +51,7 @@ table{border-collapse:collapse;width:100%;font-size:.9em;display:block;overflow-
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 code{background:#efece4;padding:1px 4px;border-radius:3px;font-size:.9em}
 hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+video,.blog-video{max-width:min(100%,420px);height:auto;display:block;margin:1.25em auto;background:#000}
 blockquote{border-left:4px solid var(--line);margin:1em 0;padding:.2em 1em;color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--muted);font:14px/1.6 system-ui,sans-serif;text-align:center;padding:20px}
 footer a{color:var(--muted)}
@@ -151,9 +152,12 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     (OUT / "style.css").write_text(CSS.strip() + "\n", encoding="utf-8")
-    dl = pathlib.Path(__file__).resolve().parent.parent / "docs" / "downloads"
+    dl = ROOT / "docs" / "downloads"
     if dl.exists():
         shutil.copytree(dl, OUT / "downloads")
+    vids = ROOT / "docs" / "videos"
+    if vids.exists():
+        shutil.copytree(vids, OUT / "videos")
     for p in PAGES:
         render(*p)
     print("built", len(PAGES), "pages into", OUT)
