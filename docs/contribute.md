@@ -36,3 +36,5 @@ Email **[Rowe.heikkinen@chcag.org](mailto:Rowe.heikkinen@chcag.org?subject=Inter
 3. Any relevant background or links
 
 We read every message and will get back to you.
+
+Everyone who takes part agrees to our [Code of Conduct](conduct.md).
