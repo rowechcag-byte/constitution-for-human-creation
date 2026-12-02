@@ -31,7 +31,9 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,'Times New Roman',serif}
 header{background:var(--accent);color:#fff;padding:18px 20px}
-header a.brand{color:#fff;text-decoration:none;font-weight:bold;font-size:1.15em}
+header a.brand{color:#fff;text-decoration:none;font-weight:bold;font-size:1.15em;display:flex;align-items:center;gap:.55em;max-width:100%}
+header a.brand img{width:36px;height:36px;flex-shrink:0;display:block}
+header a.brand span{line-height:1.25}
 nav{margin-top:8px;display:flex;flex-wrap:wrap;gap:2px 14px;font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 nav a{color:#dfe9f5;text-decoration:none;white-space:nowrap}
 main{overflow-wrap:anywhere}
@@ -134,10 +136,18 @@ Prefer not to be named? Email <a href="mailto:feedback@chcag.org">feedback@chcag
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title) if title == "Constitution for Human Creation" else html.escape(title) + " | Constitution for Human Creation"}</title>
 <meta name="description" content="Constitution for Human Creation: eight plain foundational principles for AI, a living constitution open for public feedback.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://chcag.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chcag.org/og-image.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="brand" href="index.html">Constitution for Human Creation</a><nav>{nav}</nav></header>
+<header><a class="brand" href="index.html"><img src="assets/logo-c.svg" width="36" height="36" alt=""><span>Constitution for Human Creation</span></a><nav>{nav}</nav></header>
 <main>
 {body}
 </main>
@@ -159,6 +169,13 @@ def main():
     vids = ROOT / "docs" / "videos"
     if vids.exists():
         shutil.copytree(vids, OUT / "videos")
+    assets = ROOT / "docs" / "assets"
+    if assets.exists():
+        shutil.copytree(assets, OUT / "assets")
+        for name in ("favicon.ico", "favicon.svg", "apple-touch-icon.png", "og-image.png"):
+            src = assets / name
+            if src.exists():
+                shutil.copy2(src, OUT / name)
     for p in PAGES:
         render(*p)
     print("built", len(PAGES), "pages into", OUT)
