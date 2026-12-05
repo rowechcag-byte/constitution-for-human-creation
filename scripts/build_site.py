@@ -32,6 +32,13 @@ LINKS["LICENSE"] = "https://creativecommons.org/licenses/by/4.0/"
 # Per-page flag: "Share this page" row on News/media pages only.
 SHARE = {"blog.html", "open-letter.html", "press.html"}
 
+# Prev/next page turners. Each value is a dict with optional "prev" and/or "next"
+# entries of (href, label). English Principles ↔ Constitution only, for now.
+PAGE_TURN = {
+    "principles.html": {"next": ("constitution.html", "The Constitution")},
+    "constitution.html": {"prev": ("principles.html", "Foundational Principles")},
+}
+
 CSS = """
 :root{--ink:#1d2430;--muted:#5b6575;--accent:#1f4e79;--gold:#e0b033;--bg:#fbfaf7;--line:#e3e0d8}
 *{box-sizing:border-box}
@@ -72,7 +79,15 @@ blockquote{border-left:4px solid var(--line);margin:1em 0;padding:.2em 1em;color
 @media (min-width:641px){li:has(.share-native){display:none}}
 footer{border-top:1px solid var(--line);color:var(--muted);font:14px/1.6 system-ui,sans-serif;text-align:center;padding:20px}
 footer a{color:var(--muted)}
-@media print{header nav,.share{display:none}footer a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}}
+.page-turn{margin:2.4em 0 0;padding-top:1.4em;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
+.page-turn-start{justify-content:flex-start}
+.page-turn-end{justify-content:flex-end}
+.page-turn-both{justify-content:space-between}
+.page-turn a{display:inline-flex;align-items:center;justify-content:center;gap:.45em;padding:.75em 1.2em;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font:600 16px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:inset 0 -3px 0 var(--gold);max-width:100%}
+.page-turn a:hover,.page-turn a:focus-visible{background:#163a5c;color:#fff}
+.page-turn a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.page-turn a{width:100%}}
+@media print{header nav,.share,.page-turn{display:none}footer a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}}
 """
 
 def fix_links(m):
@@ -231,6 +246,36 @@ def share_bar(title, page_url):
     )
 
 
+def page_turn(out):
+    """Prev/next buttons at the end of main, when PAGE_TURN lists this page."""
+    step = PAGE_TURN.get(out)
+    if not step:
+        return ""
+    prev, nxt = step.get("prev"), step.get("next")
+    if prev and nxt:
+        align = "page-turn-both"
+    elif nxt:
+        align = "page-turn-end"
+    else:
+        align = "page-turn-start"
+    parts = []
+    if prev:
+        href, label = prev
+        esc_label = html.escape(label)
+        parts.append(
+            f'<a href="{html.escape(href, quote=True)}" aria-label="Back: {esc_label}">'
+            f'<span aria-hidden="true">←</span> Back: {esc_label}</a>'
+        )
+    if nxt:
+        href, label = nxt
+        esc_label = html.escape(label)
+        parts.append(
+            f'<a href="{html.escape(href, quote=True)}" aria-label="Next: {esc_label}">'
+            f'Next: {esc_label} <span aria-hidden="true">→</span></a>'
+        )
+    return f'<nav class="page-turn {align}" aria-label="Continue reading">{"".join(parts)}</nav>'
+
+
 def render(src, out, label, lang):
     text = (ROOT / src).read_text(encoding="utf-8")
     text = loosen_lists(text)
@@ -244,6 +289,7 @@ def render(src, out, label, lang):
     og_type = "article" if out in SHARE else "website"
     nav = build_nav(out)
     share = share_bar(full_title, page_url) if out in SHARE else ""
+    turn = page_turn(out)
     if lang == "es":
         footer = f"""<footer>Texto bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>. Puedes copiarlo, traducirlo y adaptarlo libremente, citando a la Constitución para la Creación Humana.<br>
 Fuente y comentarios: <a href="{REPO}">GitHub</a> · <a href="{REPO}/issues">abrir un issue</a><br>
@@ -280,6 +326,7 @@ Prefer not to be named? Email <a href="mailto:feedback@chcag.org">feedback@chcag
 <header><a class="brand" href="index.html"><img src="assets/logo-c.svg" width="36" height="36" alt=""><span>Constitution for Human Creation</span></a><nav>{nav}</nav></header>
 <main>
 {body}
+{turn}
 {share}
 </main>
 {footer}
