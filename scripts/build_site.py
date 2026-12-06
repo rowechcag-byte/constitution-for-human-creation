@@ -68,6 +68,7 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 code{background:#efece4;padding:1px 4px;border-radius:3px;font-size:.9em}
 hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 video,.blog-video{max-width:min(100%,420px);height:auto;display:block;margin:1.25em auto;background:#000}
+video.blog-video-wide,.blog-video-wide{max-width:min(100%,720px)}
 blockquote{border-left:4px solid var(--line);margin:1em 0;padding:.2em 1em;color:var(--muted)}
 .share{margin:2.4em 0 0;padding-top:1.25em;border-top:1px solid var(--line)}
 .share-label{margin:0 0 .65em;font:600 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--accent)}
