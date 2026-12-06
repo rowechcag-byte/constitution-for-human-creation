@@ -83,10 +83,14 @@ footer a{color:var(--muted)}
 .page-turn-start{justify-content:flex-start}
 .page-turn-end{justify-content:flex-end}
 .page-turn-both{justify-content:space-between}
-.page-turn a{display:inline-flex;align-items:center;justify-content:center;gap:.45em;padding:.75em 1.2em;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font:600 16px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:inset 0 -3px 0 var(--gold);max-width:100%}
-.page-turn a:hover,.page-turn a:focus-visible{background:#163a5c;color:#fff}
-.page-turn a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media (max-width:640px){.page-turn a{width:100%}}
+.page-turn a,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;padding:.75em 1.2em;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font:600 16px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:inset 0 -3px 0 var(--gold);max-width:100%}
+.page-turn a:hover,.page-turn a:focus-visible,a.btn:hover,a.btn:focus-visible{background:#163a5c;color:#fff}
+.page-turn a:focus-visible,a.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){.page-turn a,a.btn{width:100%}}
+.appt{margin:1.75em 0;padding:1.2em 1.15em 1.35em;border:1px solid var(--line);border-radius:8px;background:#fff}
+.appt h2{margin:.1em 0 .55em;font-size:1.25em}
+.appt p{margin:.45em 0}
+.appt p:last-child{margin:1em 0 0}
 @media print{header nav,.share,.page-turn{display:none}footer a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}}
 """
 

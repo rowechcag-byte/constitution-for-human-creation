@@ -37,4 +37,14 @@ Email **[Rowe.heikkinen@chcag.org](mailto:Rowe.heikkinen@chcag.org?subject=Inter
 
 We read every message and will get back to you.
 
+<section class="appt" aria-labelledby="schedule-an-appointment-with-the-founder">
+<!-- Booking link placeholder: replace the href on the button below with the
+     Google Calendar appointment schedule URL (from the Calender bot) before
+     this goes live. Do not publish the placeholder.
+     HREF: https://calendar.app.google/PLACEHOLDER -->
+<h2 id="schedule-an-appointment-with-the-founder">Schedule an appointment with the Founder</h2>
+<p>Book a virtual meeting with the Founder, weekdays 4 to 5 PM Mountain Time. Appointments are private and will not appear on the public <a href="meetings.md">Meetings</a> calendar.</p>
+<p><a class="btn" href="https://calendar.app.google/PLACEHOLDER">Schedule an appointment with the Founder</a></p>
+</section>
+
 Everyone who takes part agrees to our [Code of Conduct](conduct.md).
