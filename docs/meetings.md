@@ -19,11 +19,6 @@ Upcoming meetings, times, and join links are on the calendar below (times shown 
      goes live. Do not publish the placeholder.
      HREF: https://calendar.app.google/PLACEHOLDER-1HR -->
 <a class="btn" href="https://calendar.app.google/PLACEHOLDER-1HR">1 hour</a>
-<!-- Booking link placeholder: replace this href with the 2-hour Google
-     Calendar appointment schedule URL (from the Calender bot) before this
-     goes live. Do not publish the placeholder.
-     HREF: https://calendar.app.google/PLACEHOLDER-2HR -->
-<a class="btn" href="https://calendar.app.google/PLACEHOLDER-2HR">2 hours</a>
 </div>
 </section>
 
