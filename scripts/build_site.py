@@ -90,9 +90,7 @@ footer a{color:var(--muted)}
 .appt{margin:1.75em 0;padding:1.2em 1.15em 1.35em;border:1px solid var(--line);border-radius:8px;background:#fff}
 .appt h2{margin:.1em 0 .55em;font-size:1.25em}
 .appt p{margin:.45em 0}
-.appt-btns{display:flex;flex-wrap:wrap;gap:10px;margin:1em 0 0;max-width:28em}
-.appt-btns a.btn{flex:1 1 0;margin:0}
-@media (max-width:640px){.appt-btns{flex-direction:column;max-width:none}.appt-btns a.btn{width:100%;flex:none}}
+.appt p:last-child{margin:1em 0 0}
 @media print{header nav,.share,.page-turn{display:none}footer a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}}
 """
 

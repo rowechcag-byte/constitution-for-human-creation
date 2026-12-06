@@ -39,20 +39,8 @@ We read every message and will get back to you.
 
 <section class="appt" aria-labelledby="schedule-an-appointment-with-the-founder">
 <h2 id="schedule-an-appointment-with-the-founder">Schedule an appointment with the Founder</h2>
-<p>Book a virtual meeting with the Founder, weekdays 4 to 6 PM Mountain Time. Appointments are private and will not appear on the public <a href="meetings.md">Meetings</a> calendar.</p>
-<p>Choose a meeting length:</p>
-<div class="appt-btns">
-<!-- Booking link placeholder: replace this href with the 30-minute Google
-     Calendar appointment schedule URL (from the Calender bot) before this
-     goes live. Do not publish the placeholder.
-     HREF: https://calendar.app.google/PLACEHOLDER-30MIN -->
-<a class="btn" href="https://calendar.app.google/PLACEHOLDER-30MIN">30 minutes</a>
-<!-- Booking link placeholder: replace this href with the 1-hour Google
-     Calendar appointment schedule URL (from the Calender bot) before this
-     goes live. Do not publish the placeholder.
-     HREF: https://calendar.app.google/PLACEHOLDER-1HR -->
-<a class="btn" href="https://calendar.app.google/PLACEHOLDER-1HR">1 hour</a>
-</div>
+<p>Book a 30-minute virtual meeting (Google Meet) with the Founder, weekdays 4 to 6 PM Mountain Time. Please book at least one day ahead. Appointments are private and will not appear on the public <a href="meetings.md">Meetings</a> calendar.</p>
+<p><a class="btn" href="https://calendar.app.google/JY6uQjgFpr9iN4197" target="_blank" rel="noopener">Book a 30-minute meeting</a></p>
 </section>
 
 Everyone who takes part agrees to our [Code of Conduct](conduct.md).
