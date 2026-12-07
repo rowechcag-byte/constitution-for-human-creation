@@ -2,13 +2,13 @@
 
 News, updates, and notes from the people building Constitution for Human Creation. Newest posts are at the top.
 
-## December 6, 2026: Our eight Foundational Principles in 1:29 (video)
+## December 6, 2026: Our eight Foundational Principles in 90 seconds (video)
 
 Our eight Foundational Principles for AI, in about 90 seconds. Written by volunteers here in Colorado, for everyone. Watch it, then tell us which principle matters most to you. [Read the eight principles](foundational-principles.md). If you work in a field that's starting to use AI, we want your voice. [Get involved](contribute.md).
 
 <video controls preload="metadata" poster="videos/eight-foundational-principles.jpg" width="720" class="blog-video blog-video-wide">
   <source src="videos/eight-foundational-principles.mp4" type="video/mp4">
-  <track kind="captions" src="videos/eight-foundational-principles.vtt" srclang="en" label="English" default>
+  <track kind="captions" src="videos/eight-foundational-principles.vtt" srclang="en" label="English">
   Your browser does not support the video tag. <a href="videos/eight-foundational-principles.mp4">Download the video</a>.
 </video>
 
