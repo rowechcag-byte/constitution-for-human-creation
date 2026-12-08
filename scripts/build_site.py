@@ -2,7 +2,7 @@
 
 Run: python3 scripts/build_site.py   (needs: pip install markdown)
 """
-import html, json, pathlib, re, shutil
+import datetime, html, json, pathlib, re, shutil
 from urllib.parse import quote
 import markdown
 
@@ -25,12 +25,13 @@ PAGES = [  # (source, output, nav label, lang)
     ("docs/press.md", "press.html", "Press", "en"),
     ("docs/open-letter.md", "open-letter.html", "Open letter", "en"),
     ("docs/blog.md", "blog.html", "Blog", "en"),
+    ("docs/videos.md", "videos.html", "Videos", "en"),
 ]
 LINKS = {pathlib.PurePosixPath(src).name: out for src, out, _, _ in PAGES}
 LINKS["LICENSE"] = "https://creativecommons.org/licenses/by/4.0/"
 
 # Per-page flag: "Share this page" row on News/media pages only.
-SHARE = {"blog.html", "open-letter.html", "press.html"}
+SHARE = {"blog.html", "videos.html", "open-letter.html", "press.html"}
 
 # Prev/next page turners. Each value is a dict with optional "prev" and/or "next"
 # entries of (href, label). English Principles ↔ Constitution only, for now.
@@ -77,7 +78,7 @@ blockquote{border-left:4px solid var(--line);margin:1em 0;padding:.2em 1em;color
 .share-btn:hover,.share-btn:focus-visible{background:var(--accent);color:#fff;border-color:var(--accent)}
 .share-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .share-btn svg{flex-shrink:0;display:block}
-@media (min-width:641px){li:has(.share-native){display:none}}
+@media (min-width:641px){.share-list>li:has(.share-native){display:none}}
 footer{border-top:1px solid var(--line);color:var(--muted);font:14px/1.6 system-ui,sans-serif;text-align:center;padding:20px}
 footer a{color:var(--muted)}
 .page-turn{margin:2.4em 0 0;padding-top:1.4em;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
@@ -92,6 +93,20 @@ footer a{color:var(--muted)}
 .appt h2{margin:.1em 0 .55em;font-size:1.25em}
 .appt p{margin:.45em 0}
 .appt p:last-child{margin:1em 0 0}
+.video-feature{margin:1.4em 0 2.4em;padding:1.1em 1.15em 1.3em;border:1px solid var(--line);border-radius:8px;background:#fff}
+.video-feature h2,.video-all h2{margin-top:.1em}
+.video-title{font:600 1.2em/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--accent);margin:.6em 0 .2em}
+p.video-title{font-size:1.1em}
+.video-title a{color:inherit;text-decoration:none}
+.video-title a:hover,.video-title a:focus-visible{text-decoration:underline}
+.video-num{color:var(--gold)}
+.video-meta{margin:.1em 0 .4em;color:var(--muted);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.video-desc{margin:.3em 0 .8em}
+.video-feature video,.video-item video{margin:.9em auto 1em}
+.video-list{list-style:none;margin:0;padding:0}
+.video-item{padding:1.1em 0 1.4em;border-top:1px solid var(--line)}
+.video-above-note{margin:.4em 0 0;font:600 15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.video-feature .share,.video-item .share{margin-top:1em;padding-top:.9em}
 @media print{header nav,.share,.page-turn{display:none}footer a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}}
 """
 
@@ -125,7 +140,7 @@ MENU = [  # top-level tab: (label, href) or (label, [(label, href), ...])
     ("Get involved", [("Ways to help", "contribute.html"), ("Speak for the project", "contribute.html#speak-for-the-project"),
                       ("Print a flyer", "contribute.html#print-a-flyer"), ("Code of Conduct", "conduct.html")]),
     ("Meetings", "meetings.html"),
-    ("News", [("Blog", "blog.html"), ("Open letter", "open-letter.html"), ("Press", "press.html")]),
+    ("News", [("Blog", "blog.html"), ("Videos", "videos.html"), ("Open letter", "open-letter.html"), ("Press", "press.html")]),
     ("En español", "principios.html"),
 ]
 
@@ -185,6 +200,136 @@ def first_paragraph(text):
     return para
 
 
+# ---------------------------------------------------------------------------
+# Videos page (videos.html).
+#
+# HOW TO ADD A NEW VIDEO
+#   1. Put the files in docs/videos/  (name.mp4, name.jpg poster, optional name.vtt).
+#   2. Add ONE entry at the END of VIDEOS below.
+# The build sorts the list by "filmed" date (oldest first), so the entry with the
+# latest filmed date automatically goes into the "Most recent" spot at the top
+# and is appended at the bottom of "All videos (in the order filmed)".
+# If two videos were filmed on the same day, the one later in this list counts
+# as newer.
+#
+# Fields:
+#   slug        anchor id, used in share links: https://chcag.org/videos.html#slug
+#   title       heading shown for the video
+#   filmed      filmed date, YYYY-MM-DD (sets the order)
+#   posted      date it went public on the site, YYYY-MM-DD, or None to hide it
+#   description one line under the title
+#   mp4, poster file paths relative to the site root
+#   captions    .vtt path, or None. The track is never on by default (captions
+#               are burned into the picture).
+#   wide        True for widescreen (up to 720px), False for vertical (up to 420px)
+# ---------------------------------------------------------------------------
+VIDEOS = [
+    {
+        "slug": "why-i-started",
+        "title": "Why I started Constitution for Human Creation",
+        "filmed": "2026-11-29",
+        "posted": None,
+        "description": "Why I started Constitution for Human Creation: the people who do the work should help write the AI rules for their own field.",
+        "mp4": "videos/why-i-started.mp4",
+        "poster": "videos/why-i-started.jpg",
+        "captions": None,
+        "wide": False,
+    },
+    {
+        "slug": "eight-foundational-principles",
+        "title": "Our eight Foundational Principles in 90 seconds",
+        "filmed": "2026-12-05",
+        "posted": "2026-12-07",
+        "description": "Our eight Foundational Principles for AI, in about 90 seconds.",
+        "mp4": "videos/eight-foundational-principles.mp4",
+        "poster": "videos/eight-foundational-principles.jpg",
+        "captions": "videos/eight-foundational-principles.vtt",
+        "wide": True,
+    },
+]
+
+VIDEOS_MARKER = "<!-- videos -->"
+
+
+def _fmt_date(iso):
+
+    d = datetime.date.fromisoformat(iso)
+    return "%s %d, %d" % (d.strftime("%B"), d.day, d.year)
+
+
+def _video_dates(v):
+    parts = ["Filmed " + _fmt_date(v["filmed"])]
+    if v.get("posted") and v["posted"] != v["filmed"]:
+        parts.append("Posted " + _fmt_date(v["posted"]))
+    return " \u00b7 ".join(parts)
+
+
+def _video_player(v):
+    cls = "blog-video blog-video-wide" if v.get("wide") else "blog-video"
+    track = ""
+    if v.get("captions"):
+        track = '\n  <track kind="captions" src="%s" srclang="en" label="English">' % html.escape(v["captions"], quote=True)
+    mp4 = html.escape(v["mp4"], quote=True)
+    return (
+        '<video controls preload="metadata" poster="%s" width="720" class="%s">\n'
+        '  <source src="%s" type="video/mp4">%s\n'
+        '  Your browser does not support the video tag. <a href="%s">Download the video</a>.\n'
+        '</video>'
+    ) % (html.escape(v["poster"], quote=True), cls, mp4, track, mp4)
+
+
+def videos_sections():
+    """Build the "Most recent" and "All videos (in the order filmed)" sections."""
+    if not VIDEOS:
+        return ""
+    ordered = sorted(enumerate(VIDEOS), key=lambda iv: (iv[1]["filmed"], iv[0]))
+    ordered = [v for _, v in ordered]
+    latest = ordered[-1]
+    e = html.escape
+
+    def heading(v, tag, prefix=""):
+        slug = e(v["slug"], quote=True)
+        return '<%s class="video-title">%s<a href="#%s">%s</a></%s>' % (
+            tag, prefix, slug, e(v["title"]), tag)
+
+    def meta(v):
+        return '<p class="video-meta">%s</p>' % e(_video_dates(v))
+
+    def share(v):
+        return share_bar(v["title"], "%s/videos.html#%s" % (SITE, v["slug"]), label="Share this video")
+
+    top = (
+        '<section class="video-feature" id="%s" aria-labelledby="most-recent">\n'
+        '<h2 id="most-recent">Most recent</h2>\n%s\n%s\n<p class="video-desc">%s</p>\n%s\n%s\n</section>'
+    ) % (e(latest["slug"], quote=True), heading(latest, "h3"), meta(latest),
+         e(latest["description"]), _video_player(latest), share(latest))
+
+    items = []
+    for n, v in enumerate(ordered, 1):
+        num = '<span class="video-num">%d.</span> ' % n
+        if v is latest:
+            # The player is in the "Most recent" spot above; don't embed it twice.
+            items.append(
+                '<li class="video-item video-item-above"><p class="video-title">%s<a href="#%s">%s</a></p>\n'
+                '%s\n<p class="video-desc">%s</p>\n'
+                '<p class="video-above-note"><a href="#%s">Watch it above, in Most recent \u2191</a></p>\n%s</li>'
+                % (num, e(v["slug"], quote=True), e(v["title"]), meta(v), e(v["description"]),
+                   e(v["slug"], quote=True), share(v))
+            )
+        else:
+            items.append(
+                '<li class="video-item" id="%s">%s\n%s\n<p class="video-desc">%s</p>\n%s\n%s</li>'
+                % (e(v["slug"], quote=True), heading(v, "h3", num), meta(v), e(v["description"]),
+                   _video_player(v), share(v))
+            )
+    allt = (
+        '<section class="video-all" aria-labelledby="all-videos">\n'
+        '<h2 id="all-videos">All videos (in the order filmed)</h2>\n'
+        '<ol class="video-list">\n%s\n</ol>\n</section>'
+    ) % "\n".join(items)
+    return top + "\n" + allt
+
+
 _ICON = {
     "X": '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M18.24 2H21.5l-7.5 8.57L22.5 22h-6.29l-4.93-6.45L5.5 22H2.24l8.03-9.17L1.5 2h6.45l4.45 5.9L18.24 2zm-1.1 18h1.75L7.01 3.9H5.14L17.14 20z"/></svg>',
     "Facebook": '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.02H7.9v-2.91h2.4V9.84c0-2.37 1.41-3.68 3.57-3.68 1.03 0 2.12.18 2.12.18v2.34h-1.2c-1.18 0-1.54.73-1.54 1.48v1.78h2.63l-.42 2.91h-2.21V22c4.78-.75 8.44-4.91 8.44-9.93z"/></svg>',
@@ -195,7 +340,7 @@ _ICON = {
 }
 
 
-def share_bar(title, page_url):
+def share_bar(title, page_url, label="Share this page"):
     q_title, q_url = quote(title, safe=""), quote(page_url, safe="")
     x = f"https://x.com/intent/post?text={q_title}&url={q_url}&via=Rowechcag"
     fb = f"https://www.facebook.com/sharer/sharer.php?u={q_url}"
@@ -216,9 +361,10 @@ def share_bar(title, page_url):
         f'<li><button type="button" class="share-btn share-copy" data-url="{html.escape(page_url, quote=True)}" '
         f'aria-label="Copy link">{_ICON["Copy link"]}<span class="share-copy-label">Copy link</span></button></li>'
     )
+    esc_label = html.escape(label, quote=True)
     native = (
         f'<li><button type="button" class="share-btn share-native" hidden '
-        f'aria-label="Share this page">{_ICON["Share"]}<span>Share</span></button></li>'
+        f'aria-label="{esc_label}">{_ICON["Share"]}<span>Share</span></button></li>'
     )
     script = (
         "<script>(function(){var root=document.currentScript.previousElementSibling;"
@@ -243,8 +389,8 @@ def share_bar(title, page_url):
         native,
     ])
     return (
-        '<div class="share" role="region" aria-label="Share this page">'
-        '<p class="share-label">Share this page</p>'
+        f'<div class="share" role="region" aria-label="{esc_label}">'
+        f'<p class="share-label">{esc_label}</p>'
         f'<ul class="share-list">{items}</ul>'
         "</div>"
         + script
@@ -286,6 +432,8 @@ def render(src, out, label, lang):
     text = loosen_lists(text)
     body = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "toc"])
     body = re.sub(r'href="([^"]+)"', fix_links, body)
+    if VIDEOS_MARKER in body:
+        body = body.replace(VIDEOS_MARKER, videos_sections())
     title_m = re.search(r"^#\s+(.+)$", text, re.M)
     title = title_m.group(1).strip() if title_m else label
     full_title = title if title == "Constitution for Human Creation" else title + " | Constitution for Human Creation"
