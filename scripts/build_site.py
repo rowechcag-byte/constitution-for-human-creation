@@ -108,6 +108,8 @@ p.video-title{font-size:1.1em}
 .video-item{padding:1.1em 0 1.4em;border-top:1px solid var(--line)}
 .video-above-note{margin:.4em 0 0;font:600 15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .video-feature .share,.video-item .share{margin-top:1em;padding-top:.9em}
+.appt p.leads-to{margin:.9em 0 .45em;color:var(--muted);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.appt p.leads-to + p{margin-top:.2em}
 dialog.leave{border:1px solid var(--line);border-top:4px solid #1a436e;border-radius:8px;background:#fff;color:var(--ink);padding:1.2em 1.2em 1.35em;width:min(92vw,460px);box-shadow:0 12px 36px rgba(0,0,0,.25);font:18px/1.65 Georgia,'Times New Roman',serif}
 dialog.leave::backdrop{background:rgba(26,67,110,.55)}
 dialog.leave h2{margin:.1em 0 .5em;font-size:1.3em;color:#1a436e}

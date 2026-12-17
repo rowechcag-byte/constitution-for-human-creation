@@ -4,13 +4,15 @@ If you'd like to have something from Constitution for Human Creation in hand, yo
 
 <section class="appt" aria-labelledby="charter-edition-booklet">
 <h2 id="charter-edition-booklet">Charter Edition booklet</h2>
-<p><em>Constitution for Human Creation — Charter Edition</em> is a paperback booklet sold through the Lulu Bookstore for $8.00.</p>
+<p><em>Constitution for Human Creation — Charter Edition</em> is a paperback booklet, $8.00.</p>
+<p class="leads-to">Leads to Lulu Bookstore (lulu.com), an outside site.</p>
 <p><a class="btn leave-link" data-site="Lulu" data-msg="You are about to visit the Lulu Bookstore (lulu.com), an outside site not run by Constitution for Human Creation. Orders, shipping, and returns are handled there." href="https://www.lulu.com/shop/rowe-heikkinen/constitution-for-human-creation/paperback/product-p6z5m58.html" target="_blank" rel="noopener">Get the booklet on Lulu</a></p>
 </section>
 
 <section class="appt" aria-labelledby="chc-shop">
 <h2 id="chc-shop">CHC Shop</h2>
-<p>The CHC Shop on Printful has tees, a mug, and a sticker.</p>
+<p>The CHC Shop has tees, a mug, and a sticker.</p>
+<p class="leads-to">Leads to Printful (chcag.printful.me), an outside site.</p>
 <p><a class="btn leave-link" data-site="Printful" data-msg="You are about to visit the CHC Shop on Printful (chcag.printful.me), an outside site not run by Constitution for Human Creation. Orders, shipping, and returns are handled there." href="https://chcag.printful.me" target="_blank" rel="noopener">Visit the CHC Shop</a></p>
 </section>
 
