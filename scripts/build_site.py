@@ -108,6 +108,17 @@ p.video-title{font-size:1.1em}
 .video-item{padding:1.1em 0 1.4em;border-top:1px solid var(--line)}
 .video-above-note{margin:.4em 0 0;font:600 15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .video-feature .share,.video-item .share{margin-top:1em;padding-top:.9em}
+dialog.leave{border:1px solid var(--line);border-top:4px solid #1a436e;border-radius:8px;background:#fff;color:var(--ink);padding:1.2em 1.2em 1.35em;width:min(92vw,460px);box-shadow:0 12px 36px rgba(0,0,0,.25);font:18px/1.65 Georgia,'Times New Roman',serif}
+dialog.leave::backdrop{background:rgba(26,67,110,.55)}
+dialog.leave h2{margin:.1em 0 .5em;font-size:1.3em;color:#1a436e}
+dialog.leave p{margin:.45em 0}
+dialog.leave .leave-actions{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0 0}
+dialog.leave a.btn{background:#1a436e}
+dialog.leave a.btn:hover,dialog.leave a.btn:focus-visible{background:#143456}
+button.btn.btn-secondary{display:inline-flex;align-items:center;justify-content:center;padding:.75em 1.2em;background:#fff;color:#1a436e;border:1px solid #1a436e;border-radius:8px;font:600 16px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:inset 0 -3px 0 var(--gold);cursor:pointer;max-width:100%}
+button.btn.btn-secondary:hover,button.btn.btn-secondary:focus-visible{background:#f1efe9}
+button.btn.btn-secondary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){dialog.leave .leave-actions{flex-direction:column}dialog.leave .leave-actions .btn{width:100%}}
 @media print{header nav,.share,.page-turn{display:none}footer a[href^="http"]::after{content:" (" attr(href) ")";word-break:break-all}}
 """
 
