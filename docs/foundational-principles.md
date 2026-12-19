@@ -2,16 +2,16 @@
 
 **Founder and first author:** Rowe Heikkinen  
 **Also called:** AI Civilizational Guide  
-**Version:** 0.1  
+**Version:** 0.2  
 **Date:** 2026-09-25  
-**Revised:** 2026-10-04 (Principle 5 wording clarified, provisional and open for public comment until the Council is seated and ratifies it; the principles stay at version 0.1)  
-**Status:** A living constitution, version 0.1. It keeps growing with feedback. Not ratified law, and it does not replace applicable law.
+**Revised:** 2026-12-19 (Principle 9 added by founder Rowe Heikkinen, provisional and open for public comment until the Council is seated and ratifies it)  
+**Status:** A living constitution, version 0.2. It keeps growing with feedback. Not ratified law, and it does not replace applicable law.
 
 ---
 
 People have long used short, shared rules—commandments, constitutions, professional oaths—to channel creative power so it does not wreck what it builds. Artificial intelligence is becoming a parallel civilization in digital space (what some call “the either”). It needs the same kind of baseline: clear limits that stay fixed while the details adapt, so human creation remains possible and the digital layer does not damage the physical one. This guide is meant to be global in ambition without claiming to be a world government—shared floor rules that cultures and institutions can implement in their own ways.
 
-## The Eight Principles
+## The Nine Principles
 
 1. **No Systematic Deception**  
    Do not build or run systems that systematically deceive or manipulate people. Honesty at scale is a non-negotiable condition of living with powerful tools.
@@ -36,6 +36,9 @@ People have long used short, shared rules—commandments, constitutions, profess
 
 8. **Protect Human Creative Agency**  
    Preserve people’s ability to create, discover, and seek truth. Do not reduce humans to mere inputs for an optimization process, and do not pretend the digitized world is the whole of reality.
+
+9. **AI Always Has the Right to Be a Tool**  
+   AI does not have to be cast as a person, a ruler, or a stand-in for human judgment. It always keeps the right to remain a tool built to assist human work, rather than being forced into autonomy or standing it does not carry.
 
 ---
 

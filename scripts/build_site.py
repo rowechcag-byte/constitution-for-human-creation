@@ -10,11 +10,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site"
 REPO = "https://github.com/rowechcag-byte/constitution-for-human-creation"
 SITE = "https://chcag.org"
-DEFAULT_DESC = "Constitution for Human Creation: eight plain foundational principles for AI, a living constitution open for public feedback."
+DEFAULT_DESC = "Constitution for Human Creation: nine plain foundational principles for AI, a living constitution open for public feedback."
 
 PAGES = [  # (source, output, nav label, lang)
     ("README.md", "index.html", "Home", "en"),
-    ("docs/foundational-principles.md", "principles.html", "The Eight Principles", "en"),
+    ("docs/foundational-principles.md", "principles.html", "The Nine Principles", "en"),
     ("docs/constitution.md", "constitution.html", "Full Constitution", "en"),
     ("docs/principios-fundamentales.md", "principios.html", "En español", "es"),
     ("docs/research-brief-frameworks.md", "research-brief.html", "Research brief", "en"),
@@ -149,7 +149,7 @@ def loosen_lists(text):
 
 MENU = [  # top-level tab: (label, href) or (label, [(label, href), ...])
     ("Home", "index.html"),
-    ("The Constitution", [("The Eight Principles", "principles.html"), ("Full Constitution", "constitution.html"),
+    ("The Constitution", [("The Nine Principles", "principles.html"), ("Full Constitution", "constitution.html"),
                           ("Research brief", "research-brief.html"), ("Pilots", "pilot-sheets.html")]),
     ("Get involved", [("Ways to help", "contribute.html"), ("Speak for the project", "contribute.html#speak-for-the-project"),
                       ("Print a flyer", "contribute.html#print-a-flyer"), ("Code of Conduct", "conduct.html")]),

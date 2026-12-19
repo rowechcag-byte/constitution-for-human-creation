@@ -2,16 +2,16 @@
 
 **Fundador y primer autor:** Rowe Heikkinen  
 **También llamado:** Guía civilizatoria para la IA  
-**Versión:** 0.1 (traducción al español de EE. UU.)  
+**Versión:** 0.2 (traducción al español de EE. UU.)  
 **Fecha:** 2026-09-30  
-**Revisado:** 2026-10-04 (se aclaró la redacción del principio 5; es provisional y está abierta a comentarios del público hasta que el Consejo se constituya y la ratifique)  
-**Estado:** Una constitución viva, versión 0.1, que sigue creciendo con los comentarios. Traducción preparada con ayuda de IA; pendiente de revisión por un hablante nativo. En caso de diferencia, rige la versión en inglés ([foundational-principles.md](foundational-principles.md)).
+**Revisado:** 2026-12-19 (se añadió el principio 9 por decisión del fundador, Rowe Heikkinen; es provisional y está abierto a comentarios del público hasta que el Consejo se constituya y lo ratifique)  
+**Estado:** Una constitución viva, versión 0.2, que sigue creciendo con los comentarios. Traducción preparada con ayuda de IA; pendiente de revisión por un hablante nativo. En caso de diferencia, rige la versión en inglés ([foundational-principles.md](foundational-principles.md)).
 
 ---
 
 Desde hace mucho, las personas usan reglas breves y compartidas —mandamientos, constituciones, juramentos profesionales— para encauzar el poder creativo y evitar que destruya lo que construye. La inteligencia artificial se está convirtiendo en una civilización paralela en el espacio digital. Necesita el mismo tipo de base: límites claros que se mantengan firmes mientras los detalles se adaptan, para que la creación humana siga siendo posible y la capa digital no dañe la física. Esta guía tiene una ambición global sin pretender ser un gobierno mundial: son reglas mínimas compartidas que cada cultura e institución puede aplicar a su manera.
 
-## Los ocho principios
+## Los nueve principios
 
 1. **Nada de engaño sistemático**  
    No se deben crear ni operar sistemas que engañen o manipulen a las personas de forma sistemática. La honestidad a gran escala es una condición innegociable para convivir con herramientas poderosas.
@@ -36,6 +36,9 @@ Desde hace mucho, las personas usan reglas breves y compartidas —mandamientos,
 
 8. **Proteger la capacidad creativa humana**  
    Hay que preservar la capacidad de las personas para crear, descubrir y buscar la verdad. No se debe reducir a las personas a simples insumos de un proceso de optimización, ni fingir que el mundo digitalizado es toda la realidad.
+
+9. **La IA siempre tiene derecho a ser una herramienta**  
+   La IA no tiene por qué ser presentada como una persona, un gobernante o un sustituto del juicio humano. Siempre conserva el derecho a seguir siendo una herramienta creada para ayudar en el trabajo humano, en lugar de ser obligada a asumir una autonomía o una posición que no le corresponde.
 
 ---
 

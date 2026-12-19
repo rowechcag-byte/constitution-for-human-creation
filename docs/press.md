@@ -6,7 +6,7 @@ Constitution for Human Creation is a volunteer-led Colorado civic project inviti
 
 ## Key materials
 
-- [The Eight Principles](foundational-principles.md)
+- [The Nine Principles](foundational-principles.md)
 - [Full Constitution](constitution.md)
 - [Research brief: grounding frameworks](research-brief-frameworks.md)
 - [Pilot sheets](pilot-sheets.md)

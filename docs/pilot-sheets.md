@@ -4,7 +4,7 @@
 **Date:** 2026-09-29  
 **Status:** Working sheets, version 0.1. No outside host has signed on to either pilot yet.
 
-Each pilot tests the eight Foundational Principles ([foundational-principles.md](foundational-principles.md), version 0.1) against one real AI use. A pilot counts only if a named human owner writes down a decision that the principles review changed.
+Each pilot tests the nine Foundational Principles ([foundational-principles.md](foundational-principles.md), version 0.2) against one real AI use. A pilot counts only if a named human owner writes down a decision that the principles review changed.
 
 ---
 
@@ -28,7 +28,7 @@ Each pilot tests the eight Foundational Principles ([foundational-principles.md]
 - 3: Humans Decide the Ends. Did a person set the goal, or did the tool drift into setting it?
 - 4: Keep Systems Auditable. If something went wrong, could anyone trace it?
 - 6: Named Human Responsibility. Is there a real person who answers for it?
-- The others (2, 5, 7, 8) are checked briefly and flagged if relevant.
+- The others (2, 5, 7, 8, 9) are checked briefly and flagged if relevant.
 
 **What counts as a changed decision.** The owner does at least one of these because of the review, and says so in writing:
 - changes how the tool is used, for example by adding disclosure, a human check, or logging

@@ -3,8 +3,8 @@
 **Founder and first author:** Rowe Heikkinen  
 **Working title:** Constitution for Human Creation / AI Governance  
 **Organizing body:** Constitution for Human Creation  
-**Version:** `0.2.8`  
-**Date:** `2026-10-05`  
+**Version:** `0.2.9`  
+**Date:** `2026-12-19`  
 **Status:** A living constitution. It keeps growing with feedback. Not ratified law, and it does not replace applicable law.
 
 ---
@@ -25,7 +25,7 @@ Many cultures, told in different languages and symbols, converge on similar prac
 
 ### 1.1 Hard floor
 
-The eight Foundational Principles for AI, published as a companion one-page guide (version 0.1 or successor), are the hard floor of this Constitution. They are:
+The nine Foundational Principles for AI, published as a companion one-page guide (version 0.2 or successor), are the hard floor of this Constitution. They are:
 
 1. No Systematic Deception  
 2. No Unaccountable Irreversible Power  
@@ -35,6 +35,7 @@ The eight Foundational Principles for AI, published as a companion one-page guid
 6. Named Human Responsibility  
 7. Limits on Coercion and Surveillance  
 8. Protect Human Creative Agency  
+9. AI Always Has the Right to Be a Tool  
 
 Full plain-language text lives in [foundational-principles.md](foundational-principles.md). In case of conflict between procedural rules in this Constitution and those principles, the principles prevail until formally amended under Article 13.
 
@@ -286,7 +287,7 @@ Until the Standing Hybrid Council is seated, a small starting group (technical +
 
 | Tier | What | Bar |
 | --- | --- | --- |
-| **Foundational Principles** | The eight hard-floor rules | Higher bar: extended public comment, clear written rationale, approval by the Standing Hybrid Council with both professional and public legs, and a waiting period before effect. Emergency narrowing for safety may be issued temporarily and must be ratified or revised promptly. |
+| **Foundational Principles** | The nine hard-floor rules | Higher bar: extended public comment, clear written rationale, approval by the Standing Hybrid Council with both professional and public legs, and a waiting period before effect. Emergency narrowing for safety may be issued temporarily and must be ratified or revised promptly. |
 | **Procedures** | Articles on process, council mechanics, outreach, pilots, glossary clarifications | Ordinary Council approval after notice and comment. |
 
 ### 13.2 Who may propose
@@ -350,7 +351,7 @@ Working plan coordinated with Planning (detail file: `Constitution-for-Human-Cre
 | --- | --- |
 | **Package** | Freeze invite packet: principles one-pager + one-paragraph blurb + “invite to refine, not endorse” tone. |
 | **First invites** | After approval, approach a short first wave of reviewers; log yes / no / maybe; aim toward 5+ engaged before a call. |
-| **Refining + pilots** | One short session to stress-test the eight principles and lock 1–2 pilots, each with a host and a named human owner. Defer large-lab outreach until a pilot has a host. |
+| **Refining + pilots** | One short session to stress-test the nine principles and lock 1–2 pilots, each with a host and a named human owner. Defer large-lab outreach until a pilot has a host. |
 | **Enforcement stub** | With the first adopter, ship a lightweight bite: adopter/pilot register, named responsible person, simple case form, disposition → precedent log, and a calendar review date. Do not wait for the Standing Hybrid Council. |
 
 **Success this month (adoption, not press):** five or more refining humans engaged, plus one pilot with a named owner that changed at least one real decision (went ahead differently, paused, or refused something).
@@ -362,7 +363,7 @@ Explicitly out of scope for this week: another full-charter drafting pass, mass 
 ## Appendix B — Sources
 
 1. **Origins.** Developed from early working conversations about AI governance.  
-2. **Companion document.** *Foundational Principles for AI* (v0.1, 2026-09-25), same workspace / release package.
+2. **Companion document.** *Foundational Principles for AI* (v0.2, 2026-12-19), same workspace / release package.
 
 3. **Optional background frameworks** (concepts adapted; no affiliation or endorsement):  
    - OECD AI Principles — https://oecd.ai/en/ai-principles  
@@ -391,3 +392,4 @@ Civilizational and professional-code parallels (commandments-style baselines, co
 | 0.2.6 | 2026-10-04 | Article 12: interim steward named until further notice (Rowe Heikkinen, founder and first author). Pilot sheets: interim public reviewer for Pilot A. The steward may not change the Foundational Principles alone; changes are provisional until Council ratification. |
 | 0.2.7 | 2026-10-05 | §6.2: weapons work changed from “out of scope” to “prohibited.” New §7.5: what happens when a principle is broken. Glossary: “high-impact (or serious)” defined. Adopted by the interim steward; provisional until reviewed by the Council once seated. |
 | 0.2.8 | 2026-10-05 | §7.5: CHC has no enforcement power; it may contact a company on a harmed person’s behalf with their permission, keeps them unnamed unless they agree, points people to official channels, and logs each contact with steward approval. Provisional until reviewed by the Council. |
+| 0.2.9 | 2026-12-19 | Principle 9, “AI Always Has the Right to Be a Tool,” added by the founder, Rowe Heikkinen, to the Foundational Principles (now nine; companion guide version 0.2). §1.1, §13.1, and Appendix A updated to match. Provisional and open for public comment until the Council is seated and ratifies it. |

@@ -58,7 +58,7 @@ Our charter already points at OECD and NIST as optional background. This note co
 
 **What it gets right.** Explicit **human oversight and determination** and multi-stakeholder governance close to our “someone is always watching” and hybrid authority. Global reach without claiming to be a world government — similar ambition shape to ours.
 
-**Gaps our charter still needs.** State-facing ethics recommendation, not a voluntary initiative charter with pilots, enforcement stub, or eight short civilizational commandments. Broader (environment, literacy, sustainability) than our current hard floor; we should borrow selectively, not dilute memorability.
+**Gaps our charter still needs.** State-facing ethics recommendation, not a voluntary initiative charter with pilots, enforcement stub, or nine short civilizational commandments. Broader (environment, literacy, sustainability) than our current hard floor; we should borrow selectively, not dilute memorability.
 
 ---
 
@@ -78,11 +78,11 @@ Our charter already points at OECD and NIST as optional background. This note co
 
 | Borrow freely (with attribution as background) | Keep as our distinctive work |
 | --- | --- |
-| OECD/UNESCO values: human rights, transparency, accountability, human oversight | Eight short non-negotiable principles (civilizational floor) |
+| OECD/UNESCO values: human rights, transparency, accountability, human oversight | Nine short non-negotiable principles (civilizational floor) |
 | NIST Govern–Map–Measure–Manage for org pilots | Hybrid professionals + public representatives |
 | EU Act: human oversight, logging, role clarity, stop when risk is high | Humans decide ends; digital does not override physical; protect creative agency |
 | ACM: personal professional duty; don’t deploy what you can’t reassess | Pilots + concrete backing before credibility; living amendment; enforcement stub |
 
 **Honest public line:** We stand *alongside* these frameworks. We do not replace OECD, NIST, UNESCO, the EU AI Act, or professional codes — and none of them has adopted us.
 
-**Recommended next research (if Pilot wants depth):** side-by-side matrix mapping each of our eight principles to OECD/NIST/UNESCO/EU Act clauses (still no invented links); plus one page on how a first pilot could use NIST Map/Measure without becoming a compliance product.
+**Recommended next research (if Pilot wants depth):** side-by-side matrix mapping each of our nine principles to OECD/NIST/UNESCO/EU Act clauses (still no invented links); plus one page on how a first pilot could use NIST Map/Measure without becoming a compliance product.
